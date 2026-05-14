@@ -1,0 +1,12 @@
+# Arduino
+.build/
+*.hex
+*.elf
+*.bin
+*.map
+*.a
+*.o
+
+# OS generated files
+.DS_Store
+Thumbs.db
