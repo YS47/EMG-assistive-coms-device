@@ -13,9 +13,8 @@ This repository contains the Arduino code for an ESP32-based assistive communica
 ## Hardware Requirements
 - ESP32 Development Board
 - MPU6050 Gyroscope/Accelerometer Module
-- AD8232 ECG/EMG Sensor
+- Sparkfun AD8232 Sensor
 - Push Button
-- Battery & Voltage Divider (for battery monitoring)
 
 ## Dependencies
 - `Adafruit MPU6050`
@@ -25,7 +24,6 @@ This repository contains the Arduino code for an ESP32-based assistive communica
 ## Pin Configuration
 - **EMG_PIN:** 36
 - **MODE_BUTTON_PIN:** 27
-- **BATT_PIN:** 34
 - **I2C:** Default SDA/SCL pins for MPU6050
 
 ## How to Use

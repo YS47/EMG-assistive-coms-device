@@ -10,7 +10,6 @@ BleMouse bleMouse("ESP32 Tilt Mouse", "HadiTeam", 100);
 // ===== Pin Definitions =====
 const int EMG_PIN = 36;              // ESP32 ADC pin for AD8232 OUT
 const int MODE_BUTTON_PIN = 27;      // Button to GND (INPUT_PULLUP)
-const int BATT_PIN = 34;             // ESP32 ADC pin for Battery Voltage Divider
 
 // ===== Timing & State (Non-Blocking) =====
 unsigned long lastLoopTime = 0;
@@ -66,7 +65,6 @@ void setup() {
   mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
 
   pinMode(EMG_PIN, INPUT);
-  pinMode(BATT_PIN, INPUT);
   pinMode(MODE_BUTTON_PIN, INPUT_PULLUP);
 
   bleMouse.begin();
@@ -170,10 +168,6 @@ void loop() {
         }
       }
 
-      // ===== Battery Reading =====
-      int rawBatt = analogRead(BATT_PIN);
-      float battVoltage = (rawBatt / 4095.0) * 3.3 * 2.0;
-
       // ===== Debug Print =====
       Serial.print("Mode: ");
       Serial.print(buttonPressed ? "EMG" : "DWELL");
@@ -186,10 +180,7 @@ void loop() {
       Serial.print(" Y: ");
       Serial.print(moveY);
       Serial.print(" | EMG: ");
-      Serial.print(emgValue);
-      Serial.print(" | Batt: ");
-      Serial.print(battVoltage, 2);
-      Serial.println("V");
+      Serial.println(emgValue);
     }
   }
 }
